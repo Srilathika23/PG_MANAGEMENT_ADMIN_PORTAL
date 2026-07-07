@@ -1,0 +1,441 @@
+/* ============================================
+   PLEASANT HOMES — Global App Styles
+   ============================================ */
+
+:root {
+  /* === PRIMARY: Logo Leaf Green #7DC242 === */
+  --primary:        #7DC242;
+  --primary-hover:  #5fa832;
+  --primary-dark:   #4a8726;
+  --primary-light:  #f2fbea;
+  --primary-mid:    #c8edaa;
+  --primary-border: rgba(125, 194, 66, 0.22);
+
+  /* === ACCENT: Sandal / Warm Tan === */
+  --accent:         #b87c4c;
+  --accent-hover:   #9a6535;
+  --accent-light:   #fdf6ee;
+  --accent-mid:     #f0d5b8;
+  --accent-border:  rgba(184, 124, 76, 0.18);
+
+  /* === SUCCESS === */
+  --success:        #16a34a;
+  --success-hover:  #15803d;
+  --success-light:  #f0fdf4;
+
+  /* === DANGER === */
+  --danger:         #dc2626;
+  --danger-hover:   #b91c1c;
+  --danger-light:   #fef2f2;
+
+  /* === WARNING === */
+  --warning:        #d97706;
+  --warning-hover:  #b45309;
+  --warning-light:  #fffbeb;
+
+  /* === Neutrals (standard greys) === */
+  --slate-50:  #f8fafc;
+  --slate-100: #f1f5f9;
+  --slate-200: #e2e8f0;
+  --slate-300: #cbd5e1;
+  --slate-400: #94a3b8;
+  --slate-500: #64748b;
+  --slate-600: #475569;
+  --slate-700: #334155;
+  --slate-800: #1e293b;
+  --slate-900: #0f172a;
+
+  /* === Radii === */
+  --radius-xs:   6px;
+  --radius-sm:   8px;
+  --radius-md:   12px;
+  --radius-lg:   16px;
+  --radius-xl:   20px;
+  --radius-full: 9999px;
+
+  /* === Shadows === */
+  --shadow-sm:      0 1px 3px rgba(0,0,0,0.06);
+  --shadow-md:      0 4px 12px rgba(0,0,0,0.07);
+  --shadow-lg:      0 10px 30px rgba(0,0,0,0.08);
+  --shadow-premium: 0 8px 32px rgba(125,194,66,0.12), 0 0 0 1px rgba(125,194,66,0.10);
+
+  /* === Transitions === */
+  --transition-fast:   0.15s ease;
+  --transition-normal: 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-slow:   0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: #f7fbf4;
+  background-image:
+    radial-gradient(at 0% 0%,   rgba(125,194,66,0.06)  0px, transparent 55%),
+    radial-gradient(at 100% 0%, rgba(184,124,76,0.04) 0px, transparent 55%),
+    radial-gradient(at 50% 100%, rgba(125,194,66,0.04) 0px, transparent 55%);
+  background-attachment: fixed;
+  color: #0f172a;
+}
+
+h1, h2, h3, h4, h5, .font-heading {
+  font-family: 'Outfit', 'Inter', sans-serif;
+  letter-spacing: -0.015em;
+}
+
+/* ------------------------------------
+   SELECTION
+   ------------------------------------ */
+::selection {
+  background: rgba(99, 102, 241, 0.18);
+  color: #3730a3;
+}
+
+/* ------------------------------------
+   SCROLLBAR — Slim indigo tinted
+   ------------------------------------ */
+::-webkit-scrollbar       { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: #e2e8f0;
+  border-radius: 99px;
+}
+::-webkit-scrollbar-thumb:hover { background: #c7d2e0; }
+
+.scrollbar-hide::-webkit-scrollbar { display: none; }
+.scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* ------------------------------------
+   FOCUS VISIBLE — keyboard users
+   ------------------------------------ */
+:focus-visible {
+  outline: 2px solid #7DC242;
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* ------------------------------------
+   SCROLLBAR — Slim green tinted
+   ------------------------------------ */
+::-webkit-scrollbar       { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: rgba(125,194,66,0.25);
+  border-radius: 99px;
+}
+::-webkit-scrollbar-thumb:hover { background: rgba(125,194,66,0.45); }
+
+/* ------------------------------------
+   MAIN LAYOUT tweaks
+   ------------------------------------ */
+main {
+  animation: fadeInUp var(--transition-slow) both;
+}
+
+/* ------------------------------------
+   SMOOTH IMAGE LOAD
+   ------------------------------------ */
+img {
+  transition: opacity 0.3s ease;
+}
+
+/* ------------------------------------
+   LINK — Hover underline slide-in
+   ------------------------------------ */
+a.underline-hover {
+  position: relative;
+  text-decoration: none;
+}
+
+a.underline-hover::after {
+  content: '';
+  position: absolute;
+  left: 0; bottom: -1px;
+  width: 0; height: 1px;
+  background: currentColor;
+  transition: width 0.25s ease;
+}
+
+a.underline-hover:hover::after {
+  width: 100%;
+}
+
+/* ------------------------------------
+   FORM LABELS
+   ------------------------------------ */
+label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #64748b;
+  text-transform: none; /* Changed from uppercase to none for sentence case */
+  letter-spacing: 0.025em;
+}
+
+/* ------------------------------------
+   TENANT PREVIEW MODAL CUSTOM STYLES
+   ------------------------------------ */
+#detail-avatar {
+  width: 6rem !important;
+  height: 6rem !important;
+  min-width: 6rem !important;
+  min-height: 6rem !important;
+}
+
+/* Timeline alignment & spacing (fixes icon-text overlap) */
+#detail-card-timeline {
+  position: relative;
+  padding-left: 0.5rem;
+}
+
+#detail-card-timeline::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 1.625rem; /* matches center of timeline-icon-box */
+  width: 2px;
+  background-color: #e2e8f0;
+}
+
+.timeline-item {
+  position: relative;
+  padding-left: 3.5rem !important;
+  margin-bottom: 1.5rem;
+}
+
+.timeline-item:last-child {
+  margin-bottom: 0;
+}
+
+.timeline-icon-box {
+  position: absolute;
+  left: 0.5rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}
+
+/* Compact Document Preview */
+.preview-iframe {
+  width: 100%;
+  height: 240px !important;
+  border-radius: 1rem;
+  border: 1px solid #e2e8f0;
+  background-color: #f8fafc;
+}
+
+.preview-image-container {
+  width: 100%;
+  max-height: 240px;
+  border-radius: 1rem;
+  border: 1px solid #e2e8f0;
+  background-color: #f8fafc;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0.5rem;
+  overflow: hidden;
+}
+
+.preview-image {
+  max-height: 220px;
+  object-fit: contain;
+  border-radius: 0.5rem;
+  transition: transform 0.3s ease;
+}
+
+.preview-image:hover {
+  transform: scale(1.02);
+}
+
+/* Responsive Modal Layout Rules (MD query fallback) */
+@media (min-width: 768px) {
+  .details-modal-container {
+    flex-direction: row !important;
+  }
+  
+  .details-modal-sidebar {
+    width: 18rem !important; /* 288px (same as md:w-72) */
+    border-right: 1px solid #e2e8f0 !important;
+    border-bottom: 0 !important;
+  }
+  
+  .emergency-contact-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+}
+
+/* ==========================================================================
+   THEMES — Selectable Background Color Schemes
+   ========================================================================== */
+
+/* 1. Pleasant Green (Default) */
+body.theme-green {
+  --primary:        #7DC242;
+  --primary-hover:  #5fa832;
+  --primary-dark:   #4a8726;
+  --primary-light:  #f2fbea;
+  --primary-mid:    #c8edaa;
+  --primary-border: rgba(125, 194, 66, 0.22);
+  
+  background-color: #f7fbf4;
+  background-image:
+    radial-gradient(at 0% 0%,   rgba(125,194,66,0.06)  0px, transparent 55%),
+    radial-gradient(at 100% 0%, rgba(184,124,76,0.04) 0px, transparent 55%),
+    radial-gradient(at 50% 100%, rgba(125,194,66,0.04) 0px, transparent 55%);
+}
+
+/* 2. Warm Sandal */
+body.theme-sandal {
+  --primary:        #b87c4c;
+  --primary-hover:  #9a6535;
+  --primary-dark:   #7c4c23;
+  --primary-light:  #fdf6ee;
+  --primary-mid:    #f0d5b8;
+  --primary-border: rgba(184, 124, 76, 0.22);
+  
+  --accent:         #7DC242;
+  --accent-hover:   #5fa832;
+  --accent-light:   #f2fbea;
+  --accent-mid:     #c8edaa;
+  --accent-border:  rgba(125, 194, 66, 0.18);
+
+  background-color: #fbf8f4;
+  background-image:
+    radial-gradient(at 0% 0%,   rgba(184,124,76,0.06)  0px, transparent 55%),
+    radial-gradient(at 100% 0%, rgba(125,194,66,0.04) 0px, transparent 55%),
+    radial-gradient(at 50% 100%, rgba(184,124,76,0.04) 0px, transparent 55%);
+}
+
+/* 3. Clean Slate */
+body.theme-slate {
+  --primary:        #4f46e5;
+  --primary-hover:  #4338ca;
+  --primary-dark:   #3730a3;
+  --primary-light:  #eeeffe;
+  --primary-mid:    #c7d2fe;
+  --primary-border: rgba(79, 70, 229, 0.22);
+
+  --accent:         #64748b;
+  --accent-hover:   #475569;
+  --accent-light:   #f8fafc;
+  --accent-mid:     #cbd5e1;
+  --accent-border:  rgba(100, 116, 139, 0.18);
+
+  background-color: #f8fafc;
+  background-image:
+    radial-gradient(at 0% 0%,   rgba(79,70,229,0.05)  0px, transparent 55%),
+    radial-gradient(at 100% 0%, rgba(100,116,139,0.04) 0px, transparent 55%),
+    radial-gradient(at 50% 100%, rgba(79,70,229,0.04) 0px, transparent 55%);
+}
+
+/* 4. Deep Ocean (Premium Dark Mode) */
+body.theme-ocean {
+  --primary:        #0ea5e9;
+  --primary-hover:  #0284c7;
+  --primary-dark:   #0369a1;
+  --primary-light:  rgba(14, 165, 233, 0.1);
+  --primary-mid:    #38bdf8;
+  --primary-border: rgba(14, 165, 233, 0.25);
+
+  --accent:         #10b981;
+  --accent-hover:   #059669;
+  --accent-light:   rgba(16, 185, 129, 0.1);
+  --accent-mid:     #34d399;
+  --accent-border:  rgba(16, 185, 129, 0.2);
+
+  background-color: #0b0f19;
+  background-image:
+    radial-gradient(at 0% 0%,   rgba(14,165,233,0.12)  0px, transparent 55%),
+    radial-gradient(at 100% 0%, rgba(15,23,42,0.8) 0px, transparent 55%),
+    radial-gradient(at 50% 100%, rgba(16,185,129,0.08) 0px, transparent 55%);
+  
+  color: #cbd5e1;
+}
+
+/* Deep Ocean Mode general UI adjustments to make panels glassmorphic-dark */
+body.theme-ocean .bg-white,
+body.theme-ocean .bento-card,
+body.theme-ocean #tab-content-general,
+body.theme-ocean #tab-content-finance,
+body.theme-ocean #tab-content-security,
+body.theme-ocean div[class*="bg-white"],
+body.theme-ocean main div[class*="bg-white"] {
+  background-color: rgba(30, 41, 59, 0.7) !important;
+  color: #f1f5f9 !important;
+  border-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+body.theme-ocean .text-slate-800,
+body.theme-ocean .text-slate-700,
+body.theme-ocean .text-slate-850,
+body.theme-ocean .text-slate-805,
+body.theme-ocean .text-slate-900,
+body.theme-ocean h1,
+body.theme-ocean h2,
+body.theme-ocean h3,
+body.theme-ocean h4,
+body.theme-ocean h5 {
+  color: #f1f5f9 !important;
+}
+
+body.theme-ocean .text-slate-500,
+body.theme-ocean .text-slate-600 {
+  color: #94a3b8 !important;
+}
+
+body.theme-ocean .text-slate-400 {
+  color: #64748b !important;
+}
+
+body.theme-ocean .bg-slate-50 {
+  background-color: rgba(15, 23, 42, 0.6) !important;
+}
+
+body.theme-ocean .bg-slate-100 {
+  background-color: rgba(15, 23, 42, 0.8) !important;
+}
+
+body.theme-ocean .border-slate-200,
+body.theme-ocean .border-slate-100,
+body.theme-ocean .border-slate-150 {
+  border-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+body.theme-ocean input:not([type=checkbox]):not([type=radio]),
+body.theme-ocean select,
+body.theme-ocean textarea {
+  background-color: rgba(15, 23, 42, 0.6) !important;
+  border-color: rgba(255, 255, 255, 0.1) !important;
+  color: #f1f5f9 !important;
+}
+
+body.theme-ocean input:focus,
+body.theme-ocean select:focus,
+body.theme-ocean textarea:focus {
+  background-color: rgba(15, 23, 42, 0.8) !important;
+  border-color: #0ea5e9 !important;
+}
+
+body.theme-ocean tr:hover {
+  background-color: rgba(255, 255, 255, 0.02) !important;
+}
+
+body.theme-ocean .bg-indigo-50,
+body.theme-ocean .bg-emerald-50,
+body.theme-ocean .bg-green-50\/50,
+body.theme-ocean .bg-green-50 {
+  background-color: rgba(125, 194, 66, 0.08) !important;
+}
+
+

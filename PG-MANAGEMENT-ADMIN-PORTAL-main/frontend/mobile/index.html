@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>PG Management - Mobile Portal</title>
+  <meta name="description"
+    content="Pleasant Homes mobile admin dashboard - manage rooms, tenants, rent, and complaints on the go.">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+
+  <!-- Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="/css/tailwind.css">
+  <link rel="stylesheet" href="/css/app.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/animations.css">
+  <link rel="stylesheet" href="/mobile/css/mobile.css?v=1.1">
+</head>
+
+<body class="mobile-body min-h-screen bg-slate-50 flex flex-col overflow-hidden">
+
+  <!-- Mobile Sidebar Drawer (Slides out from left) -->
+  <div id="mobile-sidebar-container" class="mobile-sidebar-overlay" onclick="closeSidebarDrawer(event)">
+    <!-- Sidebar contents dynamically loaded here -->
+  </div>
+
+  <!-- Mobile Top Header -->
+  <div id="mobile-header-container" class="sticky top-0 z-30">
+    <!-- Header contents dynamically loaded here -->
+  </div>
+
+  <!-- Main Scrollable Content View Area -->
+  <div id="main-content-view" class="flex-1 overflow-y-auto px-4 pt-4 pb-24 space-y-5">
+
+    <!-- ================== 1. HOME VIEW (DASHBOARD) ================== -->
+    <div id="view-home" class="view-panel space-y-5">
+
+      <!-- Greeting & Property Selector -->
+      <div class="flex items-center justify-between gap-3">
+        <div>
+          <h2 id="greeting-text" class="text-xs font-bold text-slate-400 uppercase tracking-wider">Good Morning, 👋</h2>
+          <h1 id="welcome-title" class="font-heading text-xl font-extrabold text-slate-900 leading-tight">Admin</h1>
+          <p class="text-[11px] text-slate-450">Have a productive day!</p>
+        </div>
+
+        <!-- Mobile Property Selector Pill -->
+        <div
+          class="mobile-property-pill flex items-center gap-1.5 px-3 py-2 bg-white rounded-xl shadow-sm border border-slate-100">
+          <i data-lucide="building" class="w-3.5 h-3.5 text-[#7DC242]"></i>
+          <select id="property-select"
+            class="text-xs font-extrabold text-slate-800 bg-transparent border-none outline-none cursor-pointer pr-1">
+            <option value="all">All Properties</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- KPI Overview Cards -->
+      <div class="space-y-2">
+        <h3 class="text-[10px] font-extrabold text-slate-800 uppercase tracking-wider">Overview</h3>
+        <div class="grid grid-cols-2 gap-2">
+
+          <!-- Total Rooms -->
+          <div
+            class="kpi-card bg-white p-2.5 rounded-2xl border border-slate-100/85 shadow-sm flex flex-col justify-between cursor-pointer"
+            onclick="switchView('rooms')">
+            <div class="flex items-center justify-between">
+              <div class="kpi-icon bg-blue-50 text-blue-600 rounded-lg p-1.5">
+                <i data-lucide="door-closed" class="w-3.5 h-3.5"></i>
+              </div>
+            </div>
+            <div class="mt-2">
+              <span class="text-[8.5px] font-extrabold text-slate-400 block uppercase tracking-wide">Total Rooms</span>
+              <span id="stat-rooms"
+                class="font-heading text-[15px] font-black text-slate-800 leading-tight mt-0.5">—</span>
+              <span class="text-[8px] text-slate-400 block mt-0.5">All Units</span>
+            </div>
+          </div>
+
+          <!-- Occupied Rooms -->
+          <div
+            class="kpi-card bg-white p-2.5 rounded-2xl border border-slate-100/85 shadow-sm flex flex-col justify-between cursor-pointer"
+            onclick="switchView('rooms')">
+            <div class="flex items-center justify-between">
+              <div class="kpi-icon bg-emerald-50 text-emerald-600 rounded-lg p-1.5">
+                <i data-lucide="bed" class="w-3.5 h-3.5"></i>
+              </div>
+            </div>
+            <div class="mt-2">
+              <span class="text-[8.5px] font-extrabold text-slate-400 block uppercase tracking-wide">Occupied
+                Rooms</span>
+              <span id="stat-occupied-rooms"
+                class="font-heading text-[15px] font-black text-slate-800 leading-tight mt-0.5">—</span>
+              <span class="text-[8px] text-slate-400 block mt-0.5">Units occupied</span>
+            </div>
+          </div>
+
+          <!-- Vacant Rooms -->
+          <div
+            class="kpi-card bg-white p-2.5 rounded-2xl border border-slate-100/85 shadow-sm flex flex-col justify-between cursor-pointer"
+            onclick="switchView('rooms')">
+            <div class="flex items-center justify-between">
+              <div class="kpi-icon bg-indigo-50 text-indigo-600 rounded-lg p-1.5">
+                <i data-lucide="door-open" class="w-3.5 h-3.5"></i>
+              </div>
+            </div>
+            <div class="mt-2">
+              <span class="text-[8.5px] font-extrabold text-slate-400 block uppercase tracking-wide">Vacant Rooms</span>
+              <span id="stat-vacant-rooms"
+                class="font-heading text-[15px] font-black text-slate-800 leading-tight mt-0.5">—</span>
+              <span class="text-[8px] text-slate-400 block mt-0.5">Units vacant</span>
+            </div>
+          </div>
+
+          <!-- Pending Rent -->
+          <div
+            class="kpi-card bg-white p-2.5 rounded-2xl border border-slate-100/85 shadow-sm flex flex-col justify-between cursor-pointer"
+            onclick="switchTab('rent')">
+            <div class="flex items-center justify-between">
+              <div class="kpi-icon bg-amber-50 text-amber-600 rounded-lg p-1.5">
+                <i data-lucide="indian-rupee" class="w-3.5 h-3.5"></i>
+              </div>
+            </div>
+            <div class="mt-2">
+              <span class="text-[8.5px] font-extrabold text-slate-400 block uppercase tracking-wide">Pending Rent</span>
+              <span id="stat-pending"
+                class="font-heading text-[15px] font-black text-amber-600 leading-tight mt-0.5">—</span>
+              <span class="text-[8px] text-slate-400 block mt-0.5">Outstanding dues</span>
+            </div>
+          </div>
+
+          <!-- Complaints -->
+          <div
+            class="kpi-card bg-white p-2.5 rounded-2xl border border-slate-100/85 shadow-sm flex flex-col justify-between cursor-pointer"
+            onclick="switchTab('complaints')">
+            <div class="flex items-center justify-between">
+              <div class="kpi-icon bg-rose-50 text-rose-600 rounded-lg p-1.5">
+                <i data-lucide="alert-circle" class="w-3.5 h-3.5"></i>
+              </div>
+            </div>
+            <div class="mt-2">
+              <span class="text-[8.5px] font-extrabold text-slate-400 block uppercase tracking-wide">Complaints</span>
+              <span id="stat-complaints-count"
+                class="font-heading text-[15px] font-black text-rose-500 leading-tight mt-0.5">—</span>
+              <span class="text-[8px] text-slate-400 block mt-0.5">Open Issues</span>
+            </div>
+          </div>
+
+          <!-- Visitors Today -->
+          <div
+            class="kpi-card bg-white p-2.5 rounded-2xl border border-slate-100/85 shadow-sm flex flex-col justify-between cursor-pointer"
+            onclick="switchView('visitors')">
+            <div class="flex items-center justify-between">
+              <div class="kpi-icon bg-teal-50 text-teal-600 rounded-lg p-1.5">
+                <i data-lucide="book-open" class="w-3.5 h-3.5"></i>
+              </div>
+            </div>
+            <div class="mt-2">
+              <span class="text-[8.5px] font-extrabold text-slate-400 block uppercase tracking-wide">Visitors
+                Today</span>
+              <span id="stat-visitors-today"
+                class="font-heading text-[15px] font-black text-slate-800 leading-tight mt-0.5">—</span>
+              <span class="text-[8px] text-slate-400 block mt-0.5">Logged guests</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Quick Actions Grid -->
+      <div class="space-y-3">
+        <h3 class="text-xs font-bold text-slate-800 uppercase tracking-wider">Quick Actions</h3>
+        <div class="grid grid-cols-3 gap-3">
+
+          <!-- Add Tenant -->
+          <button
+            class="flex flex-col items-center justify-center p-3 bg-white rounded-2xl border border-slate-100 shadow-sm hover:bg-slate-50 transition-colors cursor-pointer"
+            onclick="openModal('modal-add-tenant')">
+            <div class="w-10 h-10 bg-blue-50 text-blue-600 rounded-xl flex items-center justify-center mb-2">
+              <i data-lucide="user-plus" class="w-5 h-5"></i>
+            </div>
+            <span class="text-[11px] font-bold text-slate-800">Add Tenant</span>
+            <span class="text-[8px] text-slate-400 mt-0.5 text-center">New Resident</span>
+          </button>
+
+          <!-- Collect Rent -->
+          <button
+            class="flex flex-col items-center justify-center p-3 bg-white rounded-2xl border border-slate-100 shadow-sm hover:bg-slate-50 transition-colors cursor-pointer"
+            onclick="openModal('modal-collect-rent')">
+            <div class="w-10 h-10 bg-emerald-50 text-emerald-600 rounded-xl flex items-center justify-center mb-2">
+              <i data-lucide="indian-rupee" class="w-5 h-5"></i>
+            </div>
+            <span class="text-[11px] font-bold text-slate-800">Collect Rent</span>
+            <span class="text-[8px] text-slate-400 mt-0.5 text-center">Record Payment</span>
+          </button>
+
+          <!-- Add Complaint -->
+          <button
+            class="flex flex-col items-center justify-center p-3 bg-white rounded-2xl border border-slate-100 shadow-sm hover:bg-slate-50 transition-colors cursor-pointer"
+            onclick="openModal('modal-add-complaint')">
+            <div class="w-10 h-10 bg-amber-50 text-amber-600 rounded-xl flex items-center justify-center mb-2">
+              <i data-lucide="wrench" class="w-5 h-5"></i>
+            </div>
+            <span class="text-[11px] font-bold text-slate-800">Add Complaint</span>
+            <span class="text-[8px] text-slate-400 mt-0.5 text-center">Raise Issue</span>
+          </button>
+
+          <!-- Add Notice -->
+          <button
+            class="flex flex-col items-center justify-center p-3 bg-white rounded-2xl border border-slate-100 shadow-sm hover:bg-slate-50 transition-colors cursor-pointer"
+            onclick="openModal('modal-add-notice')">
+            <div class="w-10 h-10 bg-purple-50 text-purple-600 rounded-xl flex items-center justify-center mb-2">
+              <i data-lucide="megaphone" class="w-5 h-5"></i>
+            </div>
+            <span class="text-[11px] font-bold text-slate-800">Add Notice</span>
+            <span class="text-[8px] text-slate-400 mt-0.5 text-center">Broadcast Info</span>
+          </button>
+
+          <!-- Visitor Entry -->
+          <button
+            class="flex flex-col items-center justify-center p-3 bg-white rounded-2xl border border-slate-100 shadow-sm hover:bg-slate-50 transition-colors cursor-pointer"
+            onclick="openModal('modal-visitor-entry')">
+            <div class="w-10 h-10 bg-teal-50 text-teal-600 rounded-xl flex items-center justify-center mb-2">
+              <i data-lucide="book-open" class="w-5 h-5"></i>
+            </div>
+            <span class="text-[11px] font-bold text-slate-800">Visitor Entry</span>
+            <span class="text-[8px] text-slate-400 mt-0.5 text-center">Log Guest</span>
+          </button>
+
+          <!-- Room Status -->
+          <button
+            class="flex flex-col items-center justify-center p-3 bg-white rounded-2xl border border-slate-100 shadow-sm hover:bg-slate-50 transition-colors cursor-pointer"
+            onclick="switchView('rooms')">
+            <div class="w-10 h-10 bg-indigo-50 text-indigo-600 rounded-xl flex items-center justify-center mb-2">
+              <i data-lucide="door-open" class="w-5 h-5"></i>
+            </div>
+            <span class="text-[11px] font-bold text-slate-800">Room Status</span>
+            <span class="text-[8px] text-slate-400 mt-0.5 text-center">Availability</span>
+          </button>
+
+        </div>
+      </div>
+
+      <!-- Rent Collection Summary (Radial Gauge Card) -->
+      <div class="bg-white p-4 rounded-3xl border border-slate-100 shadow-sm flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3 min-w-0">
+          <!-- Premium Card & Checkmark graphic badge -->
+          <div
+            class="w-12 h-12 bg-emerald-50 rounded-2xl flex items-center justify-center flex-shrink-0 relative border border-emerald-100/50">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2" class="w-6 h-6 text-emerald-600">
+              <rect x="2" y="5" width="20" height="14" rx="2" ry="2"></rect>
+              <line x1="2" y1="10" x2="22" y2="10"></line>
+            </svg>
+            <div
+              class="absolute -bottom-1 -right-1 w-5.5 h-5.5 bg-emerald-500 border-2 border-white rounded-full flex items-center justify-center text-white">
+              <i data-lucide="check" class="w-3.5 h-3.5 stroke-[3]"></i>
+            </div>
+          </div>
+
+          <div class="space-y-0.5">
+            <span class="text-[9px] font-extrabold text-emerald-600 uppercase tracking-wider block">Rent Collection
+              Summary</span>
+            <span class="text-[10px] text-slate-450 block">This Month's Collection</span>
+            <span id="stat-revenue" class="font-heading text-xl font-black text-slate-800 block">₹0</span>
+          </div>
+        </div>
+
+        <!-- Dynamic SVG Circle Progress Bar -->
+        <div class="relative flex items-center justify-center flex-shrink-0 w-20 h-20">
+          <svg class="w-20 h-20 transform -rotate-90" width="80" height="80" viewBox="0 0 80 80">
+            <circle cx="40" cy="40" r="32" class="text-slate-100" stroke-width="6" stroke="currentColor"
+              fill="transparent"></circle>
+            <circle id="collection-rate-circle" cx="40" cy="40" r="32" class="text-emerald-500" stroke-width="7"
+              stroke-dasharray="201" stroke-dashoffset="201" stroke-linecap="round" stroke="currentColor"
+              fill="transparent"></circle>
+          </svg>
+          <div class="absolute text-center">
+            <span id="collection-rate-percentage" class="text-[13px] font-extrabold text-slate-800">0%</span>
+            <span class="text-[7px] text-slate-400 block uppercase leading-none mt-0.5">Rate</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent Activity Section -->
+      <div class="space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="text-xs font-bold text-slate-800 uppercase tracking-wider">Recent Activity</h3>
+          <button class="text-[11px] font-extrabold text-emerald-600 flex items-center gap-0.5 cursor-pointer"
+            onclick="switchView('logs')">
+            View All <i data-lucide="chevron-right" class="w-3 h-3"></i>
+          </button>
+        </div>
+        <div id="dashboard-activity-list" class="space-y-2">
+          <!-- Dynamic logs inject here -->
+          <div class="py-4 text-center text-xs text-slate-400">Loading ledger logs...</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ================== 2. RENT VIEW ================== -->
+    <div id="view-rent" class="view-panel hidden space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <h1 class="font-heading text-xl font-extrabold text-slate-900">Rent Ledger</h1>
+          <p class="text-xs text-slate-400">Track and log rental billing invoices</p>
+        </div>
+        <button
+          class="px-3 py-1.5 bg-emerald-500 text-white rounded-xl text-xs font-bold flex items-center gap-1 shadow-sm cursor-pointer"
+          onclick="openModal('modal-collect-rent')">
+          <i data-lucide="plus" class="w-3.5 h-3.5"></i> Collect
+        </button>
+      </div>
+
+      <!-- Filters -->
+      <div class="grid grid-cols-2 gap-2">
+        <div class="bg-white px-3 py-2 rounded-xl border border-slate-100 shadow-sm flex items-center">
+          <i data-lucide="calendar" class="w-3.5 h-3.5 text-slate-400 mr-2"></i>
+          <select id="rent-filter-year"
+            class="text-xs font-bold text-slate-700 bg-transparent border-none outline-none w-full cursor-pointer"
+            onchange="loadRentList()">
+            <option value="2026">2026</option>
+            <option value="2025">2025</option>
+          </select>
+        </div>
+        <div class="bg-white px-3 py-2 rounded-xl border border-slate-100 shadow-sm flex items-center">
+          <i data-lucide="filter" class="w-3.5 h-3.5 text-slate-400 mr-2"></i>
+          <select id="rent-filter-month"
+            class="text-xs font-bold text-slate-700 bg-transparent border-none outline-none w-full cursor-pointer"
+            onchange="loadRentList()">
+            <option value="all">All Months</option>
+            <option value="01">Jan</option>
+            <option value="02">Feb</option>
+            <option value="03">Mar</option>
+            <option value="04">Apr</option>
+            <option value="05">May</option>
+            <option value="06">Jun</option>
+            <option value="07" selected>Jul</option>
+            <option value="08">Aug</option>
+            <option value="09">Sep</option>
+            <option value="10">Oct</option>
+            <option value="11">Nov</option>
+            <option value="12">Dec</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Search -->
+      <div class="bg-white px-3 py-2 rounded-xl border border-slate-100 shadow-sm flex items-center">
+        <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 mr-2"></i>
+        <input type="text" id="rent-search" placeholder="Search tenant name..."
+          class="text-xs font-medium text-slate-700 bg-transparent border-none outline-none w-full"
+          oninput="loadRentList()">
+      </div>
+
+      <!-- Rent summary boxes -->
+      <div class="grid grid-cols-3 gap-2 bg-white p-3 rounded-2xl border border-slate-100 shadow-sm">
+        <div class="text-center">
+          <span class="text-[8px] font-bold text-slate-400 uppercase">Total Bill</span>
+          <span id="rent-summary-total"
+            class="font-heading text-xs font-extrabold text-slate-800 block mt-0.5">₹0</span>
+        </div>
+        <div class="text-center border-x border-slate-100">
+          <span class="text-[8px] font-bold text-slate-400 uppercase">Collected</span>
+          <span id="rent-summary-collected"
+            class="font-heading text-xs font-extrabold text-emerald-600 block mt-0.5">₹0</span>
+        </div>
+        <div class="text-center">
+          <span class="text-[8px] font-bold text-slate-400 uppercase">Pending</span>
+          <span id="rent-summary-pending"
+            class="font-heading text-xs font-extrabold text-rose-500 block mt-0.5">₹0</span>
+        </div>
+      </div>
+
+      <!-- Invoices List -->
+      <div id="rent-list-container" class="space-y-2">
+        <div class="py-6 text-center text-xs text-slate-400">Loading invoice ledger...</div>
+      </div>
+    </div>
+
+    <!-- ================== 3. COMPLAINTS VIEW ================== -->
+    <div id="view-complaints" class="view-panel hidden space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <h1 class="font-heading text-xl font-extrabold text-slate-900">Complaints</h1>
+          <p class="text-xs text-slate-400">Manage tenant support complaints</p>
+        </div>
+        <button
+          class="px-3 py-1.5 bg-amber-500 text-white rounded-xl text-xs font-bold flex items-center gap-1 shadow-sm cursor-pointer"
+          onclick="openModal('modal-add-complaint')">
+          <i data-lucide="plus" class="w-3.5 h-3.5"></i> Raise
+        </button>
+      </div>
+
+      <!-- Filters -->
+      <div class="grid grid-cols-2 gap-2">
+        <div class="bg-white px-3 py-2 rounded-xl border border-slate-100 shadow-sm flex items-center">
+          <i data-lucide="alert-circle" class="w-3.5 h-3.5 text-slate-400 mr-2"></i>
+          <select id="complaint-filter-priority"
+            class="text-xs font-bold text-slate-700 bg-transparent border-none outline-none w-full cursor-pointer"
+            onchange="loadComplaintsList()">
+            <option value="all">All Priorities</option>
+            <option value="High">High</option>
+            <option value="Medium">Medium</option>
+            <option value="Low">Low</option>
+          </select>
+        </div>
+        <div class="bg-white px-3 py-2 rounded-xl border border-slate-100 shadow-sm flex items-center">
+          <i data-lucide="check-circle" class="w-3.5 h-3.5 text-slate-400 mr-2"></i>
+          <select id="complaint-filter-status"
+            class="text-xs font-bold text-slate-700 bg-transparent border-none outline-none w-full cursor-pointer"
+            onchange="loadComplaintsList()">
+            <option value="all">All Statuses</option>
+            <option value="Pending">Pending</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Resolved">Resolved</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Complaints List -->
+      <div id="complaints-list-container" class="space-y-3">
+        <div class="py-6 text-center text-xs text-slate-400">Loading complaints...</div>
+      </div>
+    </div>
+
+    <!-- ================== 4. PROFILE / SETTINGS VIEW ================== -->
+    <div id="view-profile" class="view-panel hidden space-y-4">
+      <!-- Admin Profile Card -->
+      <div
+        class="bg-gradient-to-br from-[#111c14] to-[#080c12] p-5 rounded-3xl text-white relative overflow-hidden shadow-lg border border-[#7DC242]/20">
+        <div class="relative z-10 flex items-center gap-4">
+          <div
+            class="w-16 h-16 rounded-full border-2 border-emerald-400 overflow-hidden flex-shrink-0 bg-emerald-500/10">
+            <img id="admin-avatar"
+              src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=150&q=80"
+              alt="Admin Avatar" class="w-full h-full object-cover">
+          </div>
+          <div>
+            <h2 id="admin-name" class="font-heading text-lg font-bold">Property Manager</h2>
+            <span id="admin-role"
+              class="px-2 py-0.5 bg-emerald-500/20 border border-emerald-500/40 text-[9px] font-extrabold rounded-full uppercase tracking-wider">Administrator</span>
+            <p id="admin-email" class="text-xs text-slate-400 mt-1">manager@pg.com</p>
+          </div>
+        </div>
+
+        <!-- Glowing leaf pattern in background -->
+        <div class="absolute -right-5 -bottom-5 text-emerald-500/5 opacity-60">
+          <svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="1.25">
+            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 3.58-1 9.8a7 7 0 0 1-7 8.2z"></path>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Settings List options -->
+      <div class="bg-white rounded-2xl border border-slate-100 shadow-sm divide-y divide-slate-55 select-none">
+
+        <div class="p-4 flex items-center justify-between cursor-pointer active:bg-slate-50"
+          onclick="switchView('properties')">
+          <div class="flex items-center gap-3">
+            <div class="w-8 h-8 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center">
+              <i data-lucide="building" class="w-4.5 h-4.5"></i>
+            </div>
+            <div>
+              <span class="text-xs font-bold text-slate-800">My Properties</span>
+              <p class="text-[9px] text-slate-400">View and manage properties lists</p>
+            </div>
+          </div>
+          <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
+        </div>
+
+        <div class="p-4 flex items-center justify-between cursor-pointer active:bg-slate-50"
+          onclick="switchView('staff')">
+          <div class="flex items-center gap-3">
+            <div class="w-8 h-8 rounded-xl bg-teal-50 text-teal-600 flex items-center justify-center">
+              <i data-lucide="briefcase" class="w-4.5 h-4.5"></i>
+            </div>
+            <div>
+              <span class="text-xs font-bold text-slate-800">Staff Members</span>
+              <p class="text-[9px] text-slate-400">Manage workers and credentials</p>
+            </div>
+          </div>
+          <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
+        </div>
+
+        <div class="p-4 flex items-center justify-between cursor-pointer active:bg-slate-50"
+          onclick="switchView('notices')">
+          <div class="flex items-center gap-3">
+            <div class="w-8 h-8 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center">
+              <i data-lucide="megaphone" class="w-4.5 h-4.5"></i>
+            </div>
+            <div>
+              <span class="text-xs font-bold text-slate-800">Notice Bulletin</span>
+              <p class="text-[9px] text-slate-400">Send announcements to tenants</p>
+            </div>
+          </div>
+          <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
+        </div>
+
+        <div class="p-4 flex items-center justify-between cursor-pointer active:bg-slate-50"
+          onclick="switchView('visitors')">
+          <div class="flex items-center gap-3">
+            <div class="w-8 h-8 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
+              <i data-lucide="book-open" class="w-4.5 h-4.5"></i>
+            </div>
+            <div>
+              <span class="text-xs font-bold text-slate-800">Visitor Logs</span>
+              <p class="text-[9px] text-slate-400">Review guest checkins history</p>
+            </div>
+          </div>
+          <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
+        </div>
+
+      </div>
+
+      <!-- Action Button -->
+      <button onclick="window.Auth.logout()"
+        class="w-full py-3 bg-rose-50 text-rose-600 border border-rose-100 rounded-2xl text-xs font-bold hover:bg-rose-100 active:scale-98 transition-all flex items-center justify-center gap-2 cursor-pointer">
+        <i data-lucide="log-out" class="w-4 h-4"></i> Sign Out Account
+      </button>
+    </div>
+
+    <!-- ================== 5. DYNAMIC DIRECTORY VIEWS ================== -->
+
+    <!-- PROPERTIES LIST VIEW -->
+    <div id="view-properties" class="view-panel hidden space-y-4">
+      <div class="flex items-center gap-2">
+        <button class="p-1 text-slate-400 hover:text-slate-800 cursor-pointer" onclick="switchTab('profile')">
+          <i data-lucide="arrow-left" class="w-5 h-5"></i>
+        </button>
+        <div>
+          <h1 class="font-heading text-lg font-extrabold text-slate-900">Properties</h1>
+          <p class="text-[10px] text-slate-400">Active branches registered</p>
+        </div>
+      </div>
+      <div id="properties-list-container" class="space-y-3">
+        <!-- Dynamic property cards -->
+      </div>
+    </div>
+
+    <!-- ROOMS LIST VIEW -->
+    <div id="view-rooms" class="view-panel hidden space-y-4">
+      <div class="flex items-center gap-2">
+        <button class="p-1 text-slate-400 hover:text-slate-800 cursor-pointer" onclick="switchTab('home')">
+          <i data-lucide="arrow-left" class="w-5 h-5"></i>
+        </button>
+        <div>
+          <h1 class="font-heading text-lg font-extrabold text-slate-900">Rooms Inventory</h1>
+          <p class="text-[10px] text-slate-400">Room availability breakdowns</p>
+        </div>
+      </div>
+      <div class="bg-white px-3 py-2 rounded-xl border border-slate-100 shadow-sm flex items-center">
+        <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 mr-2"></i>
+        <input type="text" id="rooms-search" placeholder="Search room number..."
+          class="text-xs font-medium text-slate-700 bg-transparent border-none outline-none w-full"
+          oninput="loadRoomsList()">
+      </div>
+      <div id="rooms-list-container" class="space-y-2">
+        <!-- Dynamic room list items -->
+      </div>
+    </div>
+
+    <!-- TENANTS LIST VIEW -->
+    <div id="view-tenants" class="view-panel hidden space-y-4">
+      <div class="flex items-center gap-2">
+        <button class="p-1 text-slate-400 hover:text-slate-800 cursor-pointer" onclick="switchTab('home')">
+          <i data-lucide="arrow-left" class="w-5 h-5"></i>
+        </button>
+        <div>
+          <h1 class="font-heading text-lg font-extrabold text-slate-900">Tenants Registry</h1>
+          <p class="text-[10px] text-slate-400">Registered residents details</p>
+        </div>
+      </div>
+      <div class="bg-white px-3 py-2 rounded-xl border border-slate-100 shadow-sm flex items-center">
+        <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 mr-2"></i>
+        <input type="text" id="tenants-search" placeholder="Search tenant name or phone..."
+          class="text-xs font-medium text-slate-700 bg-transparent border-none outline-none w-full"
+          oninput="loadTenantsList()">
+      </div>
+      <div id="tenants-list-container" class="space-y-2">
+        <!-- Dynamic tenant items -->
+      </div>
+    </div>
+
+    <!-- STAFF LIST VIEW -->
+    <div id="view-staff" class="view-panel hidden space-y-4">
+      <div class="flex items-center gap-2">
+        <button class="p-1 text-slate-400 hover:text-slate-800 cursor-pointer" onclick="switchTab('profile')">
+          <i data-lucide="arrow-left" class="w-5 h-5"></i>
+        </button>
+        <div>
+          <h1 class="font-heading text-lg font-extrabold text-slate-900">Staff Members</h1>
+          <p class="text-[10px] text-slate-400">Maintenance and support team</p>
+        </div>
+      </div>
+      <div id="staff-list-container" class="space-y-3">
+        <!-- Dynamic staff listings -->
+      </div>
+    </div>
+
+    <!-- NOTICES LIST VIEW -->
+    <div id="view-notices" class="view-panel hidden space-y-4">
+      <div class="flex items-center gap-2">
+        <button class="p-1 text-slate-400 hover:text-slate-800 cursor-pointer" onclick="switchTab('profile')">
+          <i data-lucide="arrow-left" class="w-5 h-5"></i>
+        </button>
+        <div>
+          <h1 class="font-heading text-lg font-extrabold text-slate-900">Notice Announcements</h1>
+          <p class="text-[10px] text-slate-400">System notice history</p>
+        </div>
+      </div>
+      <div id="notices-list-container" class="space-y-3">
+        <!-- Dynamic announcements list -->
+      </div>
+    </div>
+
+    <!-- VISITORS LIST VIEW -->
+    <div id="view-visitors" class="view-panel hidden space-y-4">
+      <div class="flex items-center gap-2">
+        <button class="p-1 text-slate-400 hover:text-slate-800 cursor-pointer" onclick="switchTab('profile')">
+          <i data-lucide="arrow-left" class="w-5 h-5"></i>
+        </button>
+        <div>
+          <h1 class="font-heading text-lg font-extrabold text-slate-900">Visitor Logs</h1>
+          <p class="text-[10px] text-slate-400">Guest registers list</p>
+        </div>
+      </div>
+      <div id="visitors-list-container" class="space-y-2">
+        <!-- Dynamic guest logs -->
+      </div>
+    </div>
+
+    <!-- SYSTEM LOGS VIEW -->
+    <div id="view-logs" class="view-panel hidden space-y-4">
+      <div class="flex items-center gap-2">
+        <button class="p-1 text-slate-400 hover:text-slate-800 cursor-pointer" onclick="switchTab('home')">
+          <i data-lucide="arrow-left" class="w-5 h-5"></i>
+        </button>
+        <div>
+          <h1 class="font-heading text-lg font-extrabold text-slate-900">System Activity</h1>
+          <p class="text-[10px] text-slate-400">Full audit trail logs ledger</p>
+        </div>
+      </div>
+      <div id="logs-list-container"
+        class="space-y-2 bg-white p-3 rounded-2xl border border-slate-100 shadow-sm max-h-[70vh] overflow-y-auto divide-y divide-slate-100 text-xs">
+        <!-- Dynamic audit ledger -->
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Bottom Navigation Bar (Fixed full viewport width) -->
+  <div id="bottom-nav-bar"
+    class="fixed bottom-0 left-0 right-0 h-16 bg-white/95 border-t border-slate-100/80 shadow-2xl flex items-center justify-between z-40">
+
+    <!-- Tab 1: Home -->
+    <button id="tab-nav-home"
+      class="bottom-nav-item flex-1 h-full flex flex-col items-center justify-center gap-1 text-slate-400 transition-all cursor-pointer"
+      onclick="switchTab('home')">
+      <i data-lucide="home" class="w-5 h-5"></i>
+      <span class="text-[9px] font-extrabold tracking-wide">Home</span>
+    </button>
+
+    <!-- Tab 2: Rent -->
+    <button id="tab-nav-rent"
+      class="bottom-nav-item flex-1 h-full flex flex-col items-center justify-center gap-1 text-slate-400 transition-all cursor-pointer"
+      onclick="switchTab('rent')">
+      <i data-lucide="indian-rupee" class="w-5 h-5"></i>
+      <span class="text-[9px] font-extrabold tracking-wide">Rent</span>
+    </button>
+
+    <!-- Tab 3: Center Floating FAB Column -->
+    <div class="flex-1 h-full flex items-center justify-center relative">
+      <button
+        class="absolute -top-5 w-13 h-13 bg-[#7DC242] text-white rounded-full flex items-center justify-center shadow-lg shadow-[#7DC242]/35 border-4 border-white hover:scale-105 active:scale-95 transition-transform cursor-pointer"
+        onclick="openModal('modal-fab-actions')">
+        <i data-lucide="plus" class="w-6 h-6 stroke-[3]"></i>
+      </button>
+    </div>
+
+    <!-- Tab 4: Complaints -->
+    <button id="tab-nav-complaints"
+      class="bottom-nav-item flex-1 h-full flex flex-col items-center justify-center gap-1 text-slate-400 transition-all cursor-pointer"
+      onclick="switchTab('complaints')">
+      <i data-lucide="message-square" class="w-5 h-5"></i>
+      <span class="text-[9px] font-extrabold tracking-wide">Complaints</span>
+    </button>
+
+    <!-- Tab 5: Profile -->
+    <button id="tab-nav-profile"
+      class="bottom-nav-item flex-1 h-full flex flex-col items-center justify-center gap-1 text-slate-400 transition-all cursor-pointer"
+      onclick="switchTab('profile')">
+      <i data-lucide="user" class="w-5 h-5"></i>
+      <span class="text-[9px] font-extrabold tracking-wide">Profile</span>
+    </button>
+
+  </div>
+
+
+  <!-- ================== FLOATING ACTION ACTION MENU (FAB) ================== -->
+  <div id="modal-fab-actions" class="mobile-modal hidden" onclick="closeModal('modal-fab-actions')">
+    <div class="mobile-modal-content bg-white p-4 rounded-t-3xl space-y-4 animate-slide-up"
+      onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between border-b border-slate-50 pb-2">
+        <span class="text-xs font-extrabold text-slate-800 uppercase tracking-wider">Quick Registrations</span>
+        <button onclick="closeModal('modal-fab-actions')" class="text-slate-400 hover:text-slate-800 cursor-pointer"><i
+            data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div class="grid grid-cols-2 gap-3">
+        <button
+          class="p-4 bg-blue-50 text-blue-600 rounded-2xl flex flex-col items-center justify-center gap-1 cursor-pointer"
+          onclick="closeModal('modal-fab-actions'); setTimeout(() => openModal('modal-add-tenant'), 250)">
+          <i data-lucide="user-plus" class="w-6 h-6"></i>
+          <span class="text-xs font-bold">Add Tenant</span>
+        </button>
+        <button
+          class="p-4 bg-emerald-50 text-emerald-600 rounded-2xl flex flex-col items-center justify-center gap-1 cursor-pointer"
+          onclick="closeModal('modal-fab-actions'); setTimeout(() => openModal('modal-collect-rent'), 250)">
+          <i data-lucide="indian-rupee" class="w-6 h-6"></i>
+          <span class="text-xs font-bold">Record Rent</span>
+        </button>
+        <button
+          class="p-4 bg-amber-50 text-amber-600 rounded-2xl flex flex-col items-center justify-center gap-1 cursor-pointer"
+          onclick="closeModal('modal-fab-actions'); setTimeout(() => openModal('modal-add-complaint'), 250)">
+          <i data-lucide="wrench" class="w-6 h-6"></i>
+          <span class="text-xs font-bold">File Complaint</span>
+        </button>
+        <button
+          class="p-4 bg-purple-50 text-purple-600 rounded-2xl flex flex-col items-center justify-center gap-1 cursor-pointer"
+          onclick="closeModal('modal-fab-actions'); setTimeout(() => openModal('modal-add-notice'), 250)">
+          <i data-lucide="megaphone" class="w-6 h-6"></i>
+          <span class="text-xs font-bold">Post Notice</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ================== MODAL: ADD TENANT ================== -->
+  <div id="modal-add-tenant" class="mobile-modal hidden" onclick="closeModal('modal-add-tenant')">
+    <div class="mobile-modal-content bg-white p-5 rounded-t-3xl space-y-4 max-h-[85vh] overflow-y-auto animate-slide-up"
+      onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between border-b border-slate-50 pb-2">
+        <h3 class="font-heading font-extrabold text-slate-800 text-sm">Register New Resident</h3>
+        <button onclick="closeModal('modal-add-tenant')" class="text-slate-400 cursor-pointer"><i data-lucide="x"
+            class="w-5 h-5"></i></button>
+      </div>
+      <form id="form-add-tenant" class="space-y-3 text-xs" onsubmit="submitAddTenant(event)">
+        <div class="space-y-1">
+          <label class="font-bold text-slate-650">Full Name *</label>
+          <input type="text" name="full_name" required placeholder="John Doe"
+            class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl outline-none">
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div class="space-y-1">
+            <label class="font-bold text-slate-650">Email Address *</label>
+            <input type="email" name="email" required placeholder="john@example.com"
+              class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl outline-none">
+          </div>
+          <div class="space-y-1">
+            <label class="font-bold text-slate-650">Phone Number *</label>
+            <input type="tel" name="phone" required placeholder="9876543210"
+              class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl outline-none">
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div class="space-y-1">
+            <label class="font-bold text-slate-650">Property *</label>
+            <select id="tenant-form-property" name="property_id" required
+              class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl outline-none cursor-pointer"
+              onchange="populateFormRooms(this.value, 'tenant-form-room')">
+              <!-- Dynamic -->
+            </select>
+          </div>
+          <div class="space-y-1">
+            <label class="font-bold text-slate-650">Room Unit *</label>
+            <select id="tenant-form-room" name="room_id" required
+              class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl outline-none cursor-pointer">
+              <option value="">Select Room</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div class="space-y-1">
+            <label class="font-bold text-slate-650">ID Proof Type</label>
+            <select name="id_proof_type"
+              class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl outline-none cursor-pointer">
+              <option value="Aadhaar Card">Aadhaar Card</option>
+              <option value="PAN Card">PAN Card</option>
+              <option value="Passport">Passport</option>
+            </select>
+          </div>
+          <div class="space-y-1">
+            <label class="font-bold text-slate-650">ID Number</label>
+            <input type="text" name="id_proof_number" placeholder="Enter ID number"
+              class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl outline-none">
+          </div>
+        </div>
+        <button type="submit" class="w-full py-3 mt-4 bg-[#7DC242] text-white rounded-2xl font-bold flex items-center justify-center gap-1.5 shadow-md shadow-[#7DC242]/10 hover:bg-[#5fa832] cursor-pointer">
+          Save Tenant
+        </button>
+      </form>
+    </div>
+  </div>
+
+
+  <!-- ================== MODAL: RECORD RENT ================== -->
+  <div id="modal-collect-rent" class="mobile-modal hidden" onclick="closeModal('modal-collect-rent')">
+    <div class="mobile-modal-content bg-white p-5 rounded-t-3xl space-y-4 animate-slide-up"
+      onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between border-b border-slate-50 pb-2">
+        <h3 class="font-heading font-extrabold text-slate-800 text-sm">Record Rent Payment</h3>
+        <button onclick="closeModal('modal-collect-rent')" class="text-slate-400 cursor-pointer"><i data-lucide="x"
+            class="w-5 h-5"></i></button>
+      </div>
+      <form id="form-collect-rent" class="space-y-3 text-xs" onsubmit="submitCollectRent(event)">
+        <div class="space-y-1">
+          <label class="font-bold text-slate-650">Select Tenant *</label>
+          <select id="rent-form-tenant" name="tenant_id" required
+            class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl outline-none cursor-pointer"
+            onchange="autoFillRentAmount(this.value)">
+            <option value="">Choose resident</option>
+          </select>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div class="space-y-1">
+            <label class="font-bold text-slate-650">Rent Amount (₹) *</label>
+            <input type="number" id="rent-form-amount" name="amount" required placeholder="0"
+              class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl outline-none">
+          </div>
+          <div class="space-y-1">
+            <label class="font-bold text-slate-650">Month Billing *</label>
+            <input type="month" id="rent-form-month" name="month" required
+              class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl outline-none">
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div class="space-y-1">
+            <label class="font-bold text-slate-650">Electricity Bill (₹)</label>
+            <input type="number" name="electricity_amount" placeholder="0"
+              class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl outline-none">
+          </div>
+          <div class="space-y-1">
+            <label class="font-bold text-slate-650">Misc Extras (₹)</label>
+            <input type="number" name="misc_amount" placeholder="0"
+              class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl outline-none">
+          </div>
+        </div>
+        <div class="space-y-1">
+          <label class="font-bold text-slate-650">Payment Status *</label>
+          <select name="status" required
+            class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl outline-none cursor-pointer">
+            <option value="Paid">Paid</option>
+            <option value="Unpaid">Unpaid</option>
+          </select>
+        </div>
+        <button type="submit" class="w-full py-3 mt-3 bg-emerald-500 text-white rounded-2xl font-bold flex items-center justify-center gap-1.5 shadow-md shadow-emerald-100 hover:bg-emerald-600 cursor-pointer">
+          Save Record
+        </button>
+      </form>
+    </div>
+  </div>
+
+
+  <!-- ================== MODAL: FILE COMPLAINT ================== -->
+  <div id="modal-add-complaint" class="mobile-modal hidden" onclick="closeModal('modal-add-complaint')">
+    <div class="mobile-modal-content bg-white p-5 rounded-t-3xl space-y-4 animate-slide-up"
+      onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between border-b border-slate-50 pb-2">
+        <h3 class="font-heading font-extrabold text-slate-800 text-sm">File Tenant Complaint</h3>
+        <button onclick="closeModal('modal-add-complaint')" class="text-slate-400 cursor-pointer"><i data-lucide="x"
+            class="w-5 h-5"></i></button>
+      </div>
+      <form id="form-add-complaint" class="space-y-3 text-xs" onsubmit="submitAddComplaint(event)">
+        <div class="space-y-1">
+          <label class="font-bold text-slate-650">Title / Issue Summary *</label>
+          <input type="text" name="title" required placeholder="WiFi issue, Water leak etc."
+            class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl outline-none">
+        </div>
+        <div class="space-y-1">
+          <label class="font-bold text-slate-650">Select Resident *</label>
+          <select id="complaint-form-tenant" name="tenant_id" required
+            class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl outline-none cursor-pointer">
+            <option value="">Choose complainant</option>
+          </select>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div class="space-y-1">
+            <label class="font-bold text-slate-650">Category *</label>
+            <select name="category" required
+              class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl outline-none cursor-pointer">
+              <option value="Plumbing">Plumbing</option>
+              <option value="Electrical">Electrical</option>
+              <option value="Internet/WiFi">Internet/WiFi</option>
+              <option value="Cleaning">Cleaning</option>
+              <option value="Others">Others</option>
+            </select>
+          </div>
+          <div class="space-y-1">
+            <label class="font-bold text-slate-650">Priority *</label>
+            <select name="priority" required
+              class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl outline-none cursor-pointer">
+              <option value="Low">Low</option>
+              <option value="Medium" selected>Medium</option>
+              <option value="High">High</option>
+            </select>
+          </div>
+        </div>
+        <div class="space-y-1">
+          <label class="font-bold text-slate-650">Detailed Description</label>
+          <textarea name="description" rows="3" placeholder="Provide extra details..."
+            class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl outline-none resize-none"></textarea>
+        </div>
+        <button type="submit" class="w-full py-3 mt-3 bg-amber-500 text-white rounded-2xl font-bold flex items-center justify-center gap-1.5 shadow-md shadow-amber-100 hover:bg-amber-600 cursor-pointer">
+          File Complaint
+        </button>
+      </form>
+    </div>
+  </div>
+
+
+  <!-- ================== MODAL: ADD NOTICE ================== -->
+  <div id="modal-add-notice" class="mobile-modal hidden" onclick="closeModal('modal-add-notice')">
+    <div class="mobile-modal-content bg-white p-5 rounded-t-3xl space-y-4 animate-slide-up"
+      onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between border-b border-slate-50 pb-2">
+        <h3 class="font-heading font-extrabold text-slate-800 text-sm">Post Notice Board</h3>
+        <button onclick="closeModal('modal-add-notice')" class="text-slate-400 cursor-pointer"><i data-lucide="x"
+            class="w-5 h-5"></i></button>
+      </div>
+      <form id="form-add-notice" class="space-y-3 text-xs" onsubmit="submitAddNotice(event)">
+        <div class="space-y-1">
+          <label class="font-bold text-slate-650">Notice Title *</label>
+          <input type="text" name="title" required placeholder="Electricity Outage, Hostel Rules etc."
+            class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl outline-none">
+        </div>
+        <div class="space-y-1">
+          <label class="font-bold text-slate-650">Target Audience *</label>
+          <select name="target_audience" required
+            class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl outline-none cursor-pointer">
+            <option value="All Tenants">All Tenants</option>
+            <option value="All Staff">All Staff</option>
+            <option value="All">Everyone</option>
+          </select>
+        </div>
+        <div class="space-y-1">
+          <label class="font-bold text-slate-650">Notice Content *</label>
+          <textarea name="content" rows="4" required placeholder="Write details here..."
+            class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl outline-none resize-none"></textarea>
+        </div>
+        <button type="submit" class="w-full py-3 mt-3 bg-purple-500 text-white rounded-2xl font-bold flex items-center justify-center gap-1.5 shadow-md shadow-purple-100 hover:bg-purple-600 cursor-pointer">
+          Broadcast Announcement
+        </button>
+      </form>
+    </div>
+  </div>
+
+
+  <!-- ================== MODAL: VISITOR ENTRY ================== -->
+  <div id="modal-visitor-entry" class="mobile-modal hidden" onclick="closeModal('modal-visitor-entry')">
+    <div class="mobile-modal-content bg-white p-5 rounded-t-3xl space-y-4 animate-slide-up"
+      onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between border-b border-slate-50 pb-2">
+        <h3 class="font-heading font-extrabold text-slate-800 text-sm">Log Guest Visitor</h3>
+        <button onclick="closeModal('modal-visitor-entry')" class="text-slate-400 cursor-pointer"><i data-lucide="x"
+            class="w-5 h-5"></i></button>
+      </div>
+      <form id="form-visitor-entry" class="space-y-3 text-xs" onsubmit="submitVisitorEntry(event)">
+        <div class="space-y-1">
+          <label class="font-bold text-slate-650">Guest Full Name *</label>
+          <input type="text" name="name" required placeholder="Guest Name"
+            class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl outline-none">
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div class="space-y-1">
+            <label class="font-bold text-slate-650">Guest Phone *</label>
+            <input type="tel" name="phone" required placeholder="9876543210"
+              class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl outline-none">
+          </div>
+          <div class="space-y-1">
+            <label class="font-bold text-slate-650">Resident Visited *</label>
+            <select id="visitor-form-tenant" name="tenant_id" required
+              class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl outline-none cursor-pointer">
+              <!-- Dynamically populated -->
+            </select>
+          </div>
+        </div>
+        <div class="space-y-1">
+          <label class="font-bold text-slate-650">Reason for Visit *</label>
+          <input type="text" name="purpose" required placeholder="Delivery, Family, Friend, etc."
+            class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl outline-none">
+        </div>
+        <button type="submit" class="w-full py-3 mt-3 bg-teal-500 text-white rounded-2xl font-bold flex items-center justify-center gap-1.5 shadow-md shadow-teal-100 hover:bg-teal-600 cursor-pointer">
+          Check-in Visitor
+        </button>
+      </form>
+    </div>
+  <!-- ================== MODAL: ROOM DETAILS ================== -->
+  <div id="modal-room-details" class="mobile-modal hidden" onclick="closeModal('modal-room-details')">
+    <div class="mobile-modal-content bg-white p-5 rounded-t-3xl space-y-4 animate-slide-up"
+      onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between border-b border-slate-50 pb-2">
+        <h3 id="room-details-title" class="font-heading font-extrabold text-slate-800 text-sm">Room Details</h3>
+        <button onclick="closeModal('modal-room-details')" class="text-slate-400 cursor-pointer">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="room-details-modal-body" class="space-y-4 text-xs overflow-y-auto max-h-[60vh] pr-1">
+        <!-- Rendered dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ================== MODAL: TENANT PROFILE ================== -->
+  <div id="modal-tenant-profile" class="mobile-modal hidden" onclick="closeModal('modal-tenant-profile')">
+    <div class="mobile-modal-content bg-white p-5 rounded-t-3xl space-y-4 animate-slide-up"
+      onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between border-b border-slate-50 pb-2">
+        <h3 class="font-heading font-extrabold text-slate-800 text-sm">Resident Profile</h3>
+        <button onclick="closeModal('modal-tenant-profile')" class="text-slate-400 cursor-pointer">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="tenant-profile-modal-body" class="space-y-4 text-xs">
+        <!-- Rendered dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ================== MODAL: EDIT ROOM ================== -->
+  <div id="modal-edit-room" class="mobile-modal hidden" onclick="closeModal('modal-edit-room')">
+    <div class="mobile-modal-content bg-white p-5 rounded-t-3xl space-y-4 animate-slide-up"
+      onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between border-b border-slate-50 pb-2">
+        <h3 class="font-heading font-extrabold text-slate-800 text-sm">Edit Room Details</h3>
+        <button onclick="closeModal('modal-edit-room')" class="text-slate-400 cursor-pointer">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <form id="form-edit-room" class="space-y-3 text-xs" onsubmit="submitEditRoom(event)">
+        <input type="hidden" name="id" id="edit-room-id">
+        <div class="grid grid-cols-2 gap-2">
+          <div class="space-y-1">
+            <label class="font-bold text-slate-650">Room Number *</label>
+            <input type="text" name="roomNumber" id="edit-room-number" required
+              class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl outline-none">
+          </div>
+          <div class="space-y-1">
+            <label class="font-bold text-slate-650">Floor *</label>
+            <input type="number" name="floor" id="edit-room-floor" required
+              class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl outline-none">
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div class="space-y-1">
+            <label class="font-bold text-slate-650">Room Type *</label>
+            <select name="type" id="edit-room-type" required
+              class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl outline-none cursor-pointer">
+              <option value="Single">Single Sharing</option>
+              <option value="Double">Double Sharing</option>
+              <option value="Triple">Triple Sharing</option>
+            </select>
+          </div>
+          <div class="space-y-1">
+            <label class="font-bold text-slate-650">Total Beds *</label>
+            <input type="number" name="totalBeds" id="edit-room-total-beds" required
+              class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl outline-none">
+          </div>
+        </div>
+        <div class="space-y-1">
+          <label class="font-bold text-slate-650">Monthly Rent *</label>
+          <input type="number" name="price" id="edit-room-price" required
+            class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl outline-none">
+        </div>
+        <button type="submit" class="w-full py-3 mt-3 bg-[#7DC242] text-white rounded-2xl font-bold flex items-center justify-center gap-1.5 shadow-md shadow-[#7DC242]/10 hover:bg-[#5fa832] cursor-pointer">
+          Save Changes
+        </button>
+      </form>
+    </div>
+  </div>
+
+
+  <!-- Global loading indicator overlay -->
+  <div id="global-loader"
+    class="fixed inset-0 bg-slate-900/10 backdrop-blur-[2px] z-50 flex items-center justify-center hidden">
+    <div class="bg-white px-4 py-3 rounded-2xl shadow-xl flex items-center gap-2 border border-slate-100">
+      <div class="w-5 h-5 border-2 border-emerald-500 border-t-transparent rounded-full animate-spin"></div>
+      <span class="text-xs font-bold text-slate-700">Syncing database...</span>
+    </div>
+  </div>
+
+  <!-- Reusable scripts for system integration -->
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/state.js"></script>
+  <script src="/mobile/js/mobile.js?v=1.1"></script>
+</body>
+
+</html>

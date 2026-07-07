@@ -1,0 +1,44 @@
+<header class="mobile-header w-full px-4 flex items-center justify-between z-30">
+  
+  <!-- Left Side: Hamburger Menu Button -->
+  <button onclick="toggleSidebarDrawer()" class="p-2 text-slate-700 hover:text-slate-900 focus:outline-none cursor-pointer" title="Toggle Menu">
+    <i data-lucide="menu" class="w-6 h-6"></i>
+  </button>
+  
+  <!-- Center: Brand Logo & Title -->
+  <div class="flex items-center gap-1.5 select-none" onclick="switchTab('home')" style="cursor: pointer;">
+    <!-- Logo SVG: Green house with leaf styling -->
+    <div class="w-9 h-9 bg-[#f2fbea] border border-[#7DC242]/20 rounded-xl flex items-center justify-center flex-shrink-0 relative">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="w-5.5 h-5.5 text-[#7DC242]">
+        <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+      </svg>
+      <!-- "PG" Text inside house logo -->
+      <span class="absolute text-[8px] font-heading font-black text-[#7DC242] tracking-tighter" style="top: 15px;">PG</span>
+    </div>
+    <div class="leading-none text-left flex items-center">
+      <h1 class="text-[13.5px] sm:text-[14.5px] font-bold tracking-tight whitespace-nowrap" style="font-family: 'Outfit', sans-serif; letter-spacing: -0.01em;">
+        <span class="text-[#7DC242]">Pleasant</span> <span class="text-slate-800">Homes</span>
+      </h1>
+    </div>
+  </div>
+  
+  <!-- Right Side: Notification Icon & Profile Avatar -->
+  <div class="flex items-center gap-2.5">
+    
+    <!-- Notification Bell Button -->
+    <button class="relative p-2 text-slate-700 hover:text-slate-900 focus:outline-none cursor-pointer" onclick="switchView('notices')" title="Notifications">
+      <i data-lucide="bell" class="w-5.5 h-5.5"></i>
+      <!-- Numeric alert badge -->
+      <span class="absolute top-1 right-1.5 w-4 h-4 bg-rose-500 text-white rounded-full flex items-center justify-center text-[8px] font-black border border-white">
+        3
+      </span>
+    </button>
+    
+    <!-- Profile Avatar Thumbnail -->
+    <div class="w-8 h-8 rounded-full border-1.5 border-slate-200 overflow-hidden flex-shrink-0 bg-slate-50 cursor-pointer" onclick="switchTab('profile')" title="Admin Profile">
+      <img id="header-user-avatar" src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=150&q=80" alt="Admin" class="w-full h-full object-cover">
+    </div>
+    
+  </div>
+
+</header>
